@@ -10,6 +10,7 @@ javascript: (function () {
     height: "100vh",
     position: "fixed",
     backgroundColor: "#99BABFC2",
+    color: "white",
     textAlign: "center",
     lineHeight: "100vh",
     zIndex: "99999",
@@ -24,7 +25,7 @@ javascript: (function () {
     let zip = new JSZip();
     let i = 0;
     /* Select all images and put in zip */
-    for (const img of document.getElementsByTagName("img")) {
+    for (const img of [...document.getElementsByTagName("img")]) {
       i++;
       const response = await fetch(img.src);
       zip.file(`${i}-${img.src.split("/").at(-1).split("?")[0]}`, await response.blob())
