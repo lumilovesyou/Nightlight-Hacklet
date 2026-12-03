@@ -27,7 +27,7 @@ javascript: (function () {
     for (const img of document.getElementsByTagName("img")) {
       i++;
       const response = await fetch(img.src);
-      zip.file(`${i}-${img.src.split("/").at(-1)}`, await response.blob())
+      zip.file(`${i}-${img.src.split("/").at(-1).split("?")[0]}`, await response.blob())
     }
     /* Download zip and remove loading screen*/
     zip.generateAsync({ type: "base64" }).then(function (base64) {
