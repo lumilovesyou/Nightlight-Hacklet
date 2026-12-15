@@ -1,15 +1,15 @@
 javascript: (async function () {
-  let input = prompt("Select tool:\n1. Nightlight Pronouns\n2. About Empty\n3. Image Save");
+  let input = prompt("Select tool:\n1. Nightlight Pronouns\n2. About Empty\n3. Image Save\n4. Nightlight Sexuality");
   while (true) {
     try {
       input = parseInt(input);
-      if (input < 4) {
+      if (input < 5) {
         break;
       } else if (input == "") {
         throw new Error();
       };
     } catch {};
-    input = prompt("Select tool:\n1. Nightlight Pronouns\n2. About Empty\n3. Image Save", "Invalid input!");
+    input = prompt("Select tool:\n1. Nightlight Pronouns\n2. About Empty\n3. Image Save\n4. Nightlight Sexuality", "Invalid input!");
   };
   switch (input) {
     case 1:
@@ -20,6 +20,9 @@ javascript: (async function () {
       break;
     case 3:
       three();
+      break;
+    case 4:
+      four();
       break;
   }
 
@@ -83,5 +86,24 @@ javascript: (async function () {
 
       /* Start script */
       document.head.append(jszip);
+    }
+
+    function four() {
+      /* Prompt user for new sexuality and auto-submit it */
+      const customSexualityText = prompt("Input sexuality (max 100 characters):", sexuality.value || "none");
+
+      /* Length of more than 100 causes a 504 */
+      if (customSexualityText.length > 100) {
+        alert(`Your sexuality is too long! (${customSexualityText.length} > 100)`);
+        return;
+      }
+
+      /* the select field needs to have a custom option for this to work. the
+         alternative is sending the request manually. */
+      const sexualityOption = new Option("trans rights!", customSexualityText);
+      document.getElementById("sexuality").add(sexualityOption);
+      document.getElementById("sexuality").value = customSexualityText;
+
+      document.getElementById("settingsForm").submit();
     }
 })();
